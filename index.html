@@ -48,7 +48,7 @@ small{color:var(--dim);font-size:13px}
     <video id="vid" playsinline muted autoplay></video>
     <img id="photo" alt="Foto vom Tisch" hidden>
     <div id="nocam" hidden>
-      <p><b>Live-Kamera ist hier gesperrt.</b><br>Mach stattdessen ein Foto vom Tisch.</p>
+      <p><b>Keine Live-Kamera verfügbar.</b><br>Mach stattdessen ein Foto vom Tisch.</p>
       <label class="btn">Foto vom Tisch aufnehmen<input id="file" type="file" accept="image/*" capture="environment" hidden></label>
       <p id="full">Mit Live-Kamera, Bewegungssensor und Vibration:<br><a href="https://sebek-eng.github.io/handy-ablage/" style="color:var(--ok)">sebek-eng.github.io/handy-ablage</a></p>
     </div>
@@ -227,7 +227,7 @@ function lockUI() {
 }
 function chips() {
   const c = [['Bewegungssensor', motionSeen], ['Kamera-Lichtsensor', live()], ['Vibration', vibOk], ['Bildschirm bleibt an', !!wake], ['Flugmodus', !navigator.onLine]];
-  $('chips').innerHTML = c.map(([n, on]) => `<span>${on ? '✓' : '✗'} ${n}</span>`).join('') + (armed ? '' : '<span>scharf in 3 s …</span>');
+  $('chips').innerHTML = c.map(([n, on]) => `<span>${on ? '✓' : '✗'} ${n}</span>`).join('') + (armed || state !== 'locked' ? '' : '<span>scharf in 3 s …</span>');
 }
 
 // --- Alarm ---
