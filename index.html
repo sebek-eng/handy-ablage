@@ -50,7 +50,7 @@ small{color:var(--dim);font-size:13px}
     <div id="nocam" hidden>
       <p><b>Live-Kamera ist hier gesperrt.</b><br>Mach stattdessen ein Foto vom Tisch.</p>
       <label class="btn">Foto vom Tisch aufnehmen<input id="file" type="file" accept="image/*" capture="environment" hidden></label>
-      <p>Mit Live-Kamera, Bewegungssensor und Vibration:<br><a href="https://sebek-eng.github.io/handy-ablage/" style="color:var(--ok)">sebek-eng.github.io/handy-ablage</a></p>
+      <p id="full">Mit Live-Kamera, Bewegungssensor und Vibration:<br><a href="https://sebek-eng.github.io/handy-ablage/" style="color:var(--ok)">sebek-eng.github.io/handy-ablage</a></p>
     </div>
     <canvas id="draw"></canvas>
   </div>
@@ -125,7 +125,8 @@ async function cam() {
     $('env').textContent = 'Live-Kamera aktiv.';
   } catch (e) {
     vid.hidden = true; $('nocam').hidden = false;
-    $('env').textContent = 'Hinweis: In diesem Rahmen sind Live-Kamera, Bewegungssensor und Vibration oft gesperrt. Als normale Webseite im Browser geöffnet funktioniert alles.';
+    if (location.hostname === 'sebek-eng.github.io') { $('full').hidden = true; $('env').textContent = 'Kamera nicht erlaubt oder nicht vorhanden. Erlaube den Kamerazugriff in den Browser-Einstellungen und lade neu.'; }
+    else $('env').textContent = 'Hinweis: In diesem Rahmen sind Live-Kamera, Bewegungssensor und Vibration oft gesperrt. Öffne die Vollversion über den Link oben.';
   }
 }
 $('file').onchange = e => {
